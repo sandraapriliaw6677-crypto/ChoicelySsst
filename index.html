@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHOICELY - Smart Decisions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/index.css">
+    <style>
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .animate-spin {
+        animation: spin 1s linear infinite;
+      }
+    </style>
+</head>
+  <body>
+    <div id="loading-screen">
+      <div style="width: 40px; height: 40px; border: 4px solid #e2e8f0; border-top-color: #4f46e5; border-radius: 50%;" class="animate-spin"></div>
+      <p style="margin-top: 16px; font-weight: 600; color: #4f46e5;">CHOICELY</p>
+    </div>
+    <div id="root"></div>
+    <script>
+      // Hide loader as soon as possible
+      document.addEventListener('DOMContentLoaded', () => {
+        const loader = document.getElementById('loading-screen');
+        if (loader) {
+          // We'll let the React app handle the final removal for even better perceived speed
+          // but this is a good fallback
+          setTimeout(() => {
+            if (loader.style.opacity !== '0') {
+               loader.style.opacity = '0';
+               setTimeout(() => loader.remove(), 500);
+            }
+          }, 2000); // Fallback timeout
+        }
+      });
+    </script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
